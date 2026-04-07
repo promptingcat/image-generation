@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eram — AI Description Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce-bar">
+    <span>LES FOLIES&nbsp;: Jusqu'à −50% &nbsp;·&nbsp; AI Description Studio — Generate &amp; Export in seconds</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-e">é</span><span class="logo-ram">ram</span>
+        <span class="logo-divider">|</span>
+        <span class="logo-module">AI Studio</span>
+      </div>
+      <nav class="step-nav" id="step-nav">
+        <div class="step-item active" data-step="upload">
+          <span class="step-num">01</span>
+          <span class="step-label">Upload</span>
+        </div>
+        <div class="step-sep">—</div>
+        <div class="step-item" data-step="details">
+          <span class="step-num">02</span>
+          <span class="step-label">Details</span>
+        </div>
+        <div class="step-sep">—</div>
+        <div class="step-item" data-step="review">
+          <span class="step-num">03</span>
+          <span class="step-label">Review &amp; Edit</span>
+        </div>
+        <div class="step-sep">—</div>
+        <div class="step-item" data-step="export">
+          <span class="step-num">04</span>
+          <span class="step-label">Export</span>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <span class="ai-badge">● AI Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ════════════════════════════════════
+         STEP 01 — UPLOAD
+    ════════════════════════════════════ -->
+    <section class="view active" id="view-upload">
+      <div class="page-hero">
+        <p class="page-eyebrow">Step 01</p>
+        <h1 class="page-title">Upload Product Images</h1>
+        <p class="page-desc">Add up to <strong>10 fashion product images</strong>. Our AI analyses each one and crafts SEO‑optimised descriptions for your online store and AI search engines.</p>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-inner">
+          <div class="dz-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="1" y="1" width="46" height="46" rx="10" stroke="#E8294C" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="#1C1C1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 36h20" stroke="#1C1C1C" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="dz-title">Drop your product images here</p>
+          <p class="dz-hint">JPG · PNG · WEBP &nbsp;|&nbsp; Up to 10 images &nbsp;|&nbsp; Max 10 MB each</p>
+          <label class="btn-primary" for="file-input">Browse Files</label>
+          <input type="file" id="file-input" accept="image/*" multiple hidden />
+        </div>
+      </div>
+
+      <div class="upload-grid" id="upload-grid"></div>
+
+      <div class="upload-footer hidden" id="upload-footer">
+        <span class="count-label"><span id="img-count">0</span> / 10 images selected</span>
+        <button class="btn-primary" id="btn-to-details">Continue to Details →</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         STEP 02 — PRODUCT DETAILS
+    ════════════════════════════════════ -->
+    <section class="view" id="view-details">
+      <div class="page-hero">
+        <p class="page-eyebrow">Step 02</p>
+        <h1 class="page-title">Product Technical Details</h1>
+        <p class="page-desc">Add specifications for each product. The richer the details, the more precise and converting the AI copy.</p>
+      </div>
+
+      <div class="lang-bar">
+        <span class="lang-bar-label">Generate in:</span>
+        <div class="lang-chips" id="lang-chips">
+          <button class="lang-chip on" data-lang="en">🇬🇧 English</button>
+          <button class="lang-chip on" data-lang="fr">🇫🇷 Français</button>
+          <button class="lang-chip on" data-lang="de">🇩🇪 Deutsch</button>
+          <button class="lang-chip" data-lang="it">🇮🇹 Italiano</button>
+          <button class="lang-chip" data-lang="es">🇪🇸 Español</button>
+          <button class="lang-chip" data-lang="zh">🇨🇳 中文</button>
+        </div>
+      </div>
+
+      <div class="details-list" id="details-list"></div>
+
+      <div class="view-footer">
+        <button class="btn-outline" id="btn-back-upload">← Back</button>
+        <button class="btn-primary btn-gen" id="btn-generate">
+          ✦ &nbsp;Generate AI Descriptions
+        </button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         STEP 02b — GENERATING
+    ════════════════════════════════════ -->
+    <section class="view" id="view-generating">
+      <div class="generating-wrap">
+        <div class="gen-ring-wrap">
+          <svg class="gen-ring" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="44" />
+            <circle class="ring-fg" cx="50" cy="50" r="44" id="ring-fg" />
+          </svg>
+          <span class="gen-logo">✦</span>
+        </div>
+        <h2 class="gen-title">Crafting your descriptions…</h2>
+        <p class="gen-sub">Analysing images · Applying SEO · Optimising for AI search engines</p>
+        <div class="gen-bar-wrap"><div class="gen-bar" id="gen-bar"></div></div>
+        <p class="gen-status" id="gen-status">Initialising…</p>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         STEP 03 — REVIEW & EDIT
+    ════════════════════════════════════ -->
+    <section class="view" id="view-review">
+      <div class="page-hero">
+        <p class="page-eyebrow">Step 03</p>
+        <h1 class="page-title">Review &amp; Edit</h1>
+        <p class="page-desc">All descriptions are fully editable. Use the language tabs on each card to switch and refine.</p>
+      </div>
+
+      <div class="review-bar">
+        <div class="review-bar-left">
+          <span class="rbar-count" id="review-count"></span>
+          <button class="btn-ghost" id="btn-expand-all">Expand All</button>
+          <button class="btn-ghost" id="btn-collapse-all">Collapse All</button>
+        </div>
+        <div class="review-bar-right">
+          <button class="btn-outline" id="btn-regen-all">↺ &nbsp;Regenerate All</button>
+          <button class="btn-primary" id="btn-to-export">Continue to Export →</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         STEP 04 — EXPORT
+    ════════════════════════════════════ -->
+    <section class="view" id="view-export">
+      <div class="page-hero">
+        <p class="page-eyebrow">Step 04</p>
+        <h1 class="page-title">Export &amp; Publish</h1>
+        <p class="page-desc">Push descriptions directly to your retail management platform or download them in any format.</p>
+      </div>
+
+      <div class="export-layout">
+
+        <!-- LEFT: destinations -->
+        <div class="export-left">
+          <p class="section-label">Choose destination</p>
+          <div class="dest-list" id="dest-list">
+
+            <div class="dest-card selected" data-dest="shopify" data-label="Shopify">
+              <div class="dest-logo shopify-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20.24 6.05a.24.24 0 00-.22-.2c-.1 0-1.88-.14-1.88-.14l-1.23-1.23c-.12-.12-.36-.08-.45-.06L15 5.04C14.43 3.29 13.3 2 11.9 2c-.04 0-.08 0-.12.01C11.48 1.39 11 1.14 10.6 1.14c-3.27 0-4.84 4.09-5.33 6.17l-2.27.7c-.7.22-.73.24-.82.9L.53 20.6 15.8 23l7.31-1.58L20.24 6.05z" fill="#96BF48"/><path d="M18.14 5.85l-1.88-.14-1.23-1.23c-.04-.04-.1-.07-.16-.08L15.8 23l7.31-1.58-2.75-15.37a.24.24 0 00-.22-.2z" fill="#5E8E3E"/><path d="M11.9 8.23l-.9 2.66s-.78-.42-1.73-.42c-1.4 0-1.47.88-1.47 1.1 0 1.2 3.14 1.66 3.14 4.48 0 2.22-1.4 3.64-3.3 3.64-2.27 0-3.43-1.42-3.43-1.42l.61-2s1.19 1.02 2.2 1.02c.66 0 .93-.52.93-.9 0-1.57-2.57-1.64-2.57-4.22 0-2.17 1.56-4.27 4.7-4.27 1.21 0 1.82.35 1.82.35z" fill="#fff"/></svg>
+              </div>
+              <div class="dest-info"><strong>Shopify</strong><span>Sync directly to your store</span></div>
+              <span class="dest-check active">✓</span>
+            </div>
+
+            <div class="dest-card" data-dest="woocommerce" data-label="WooCommerce">
+              <div class="dest-logo woo-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#7F54B3"/><path d="M4 9h16M4 12h10M4 15h8" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dest-info"><strong>WooCommerce</strong><span>Push via REST API</span></div>
+              <span class="dest-check">✓</span>
+            </div>
+
+            <div class="dest-card" data-dest="prestashop" data-label="PrestaShop">
+              <div class="dest-logo ps-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#DF0067"/><path d="M7 18L12 6l5 12M9.5 14h5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dest-info"><strong>PrestaShop</strong><span>Auto-update catalogue</span></div>
+              <span class="dest-check">✓</span>
+            </div>
+
+            <div class="dest-card" data-dest="magento" data-label="Adobe Commerce">
+              <div class="dest-logo mag-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#EE672F"/><path d="M12 5l8 4v6l-8 4-8-4V9l8-4z" stroke="white" stroke-width="1.2" fill="none"/></svg>
+              </div>
+              <div class="dest-info"><strong>Adobe Commerce</strong><span>Magento bulk import</span></div>
+              <span class="dest-check">✓</span>
+            </div>
+
+            <div class="dest-card" data-dest="csv" data-label="CSV Download">
+              <div class="dest-logo csv-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#1C1C1C"/><path d="M8 6h5l4 4v8a1 1 0 01-1 1H8a1 1 0 01-1-1V7a1 1 0 011-1z" stroke="white" stroke-width="1.2" fill="none"/><path d="M13 6v4h4M10 15h4M10 12h2" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dest-info"><strong>CSV / Excel</strong><span>Download &amp; import anywhere</span></div>
+              <span class="dest-check">✓</span>
+            </div>
+
+            <div class="dest-card" data-dest="json" data-label="JSON / API">
+              <div class="dest-logo json-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#1C1C1C"/><path d="M9 8c-2 0-2 2-2 2s0 2 2 2-2 2-2 2 0 2 2 2M15 8c2 0 2 2 2 2s0 2-2 2 2 2 2 2 0 2-2 2M12 7v10" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dest-info"><strong>JSON / API</strong><span>Headless &amp; custom builds</span></div>
+              <span class="dest-check">✓</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: settings -->
+        <div class="export-right">
+          <p class="section-label">Export settings</p>
+          <div class="settings-panel">
+
+            <div class="setting-row">
+              <label class="setting-label">Languages</label>
+              <div class="lang-export-chips" id="lang-export-chips"></div>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">SEO meta fields</label>
+              <label class="toggle"><input type="checkbox" checked /><span class="track"><span class="thumb"></span></span></label>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Schema.org structured data</label>
+              <label class="toggle"><input type="checkbox" checked /><span class="track"><span class="thumb"></span></span></label>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Overwrite existing descriptions</label>
+              <label class="toggle"><input type="checkbox" /><span class="track"><span class="thumb"></span></span></label>
+            </div>
+
+            <div class="setting-row">
+              <label class="setting-label">Format</label>
+              <select class="select-field">
+                <option>Rich text (HTML)</option>
+                <option>Plain text</option>
+                <option>Markdown</option>
+              </select>
+            </div>
+
+            <div class="connection-block" id="connection-block">
+              <p class="connection-title" id="connection-title">Shopify connection</p>
+              <input type="text" class="input-field" placeholder="mystore.myshopify.com" />
+              <input type="password" class="input-field" placeholder="Access token shpat_••••" />
+            </div>
+
+          </div>
+
+          <!-- Summary -->
+          <div class="export-summary">
+            <div class="summary-row"><span>Products</span><strong id="s-products">10</strong></div>
+            <div class="summary-row"><span>Languages</span><strong id="s-langs">EN, FR, DE</strong></div>
+            <div class="summary-row"><span>Total descriptions</span><strong id="s-count">30</strong></div>
+            <div class="summary-row"><span>Destination</span><strong id="s-dest">Shopify</strong></div>
+          </div>
+
+          <button class="btn-export" id="btn-export">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M4 7l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 13h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Export to Shopify
+          </button>
+
+          <button class="btn-outline btn-back-review" id="btn-back-review">← Back to Review</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS MODAL -->
+      <div class="modal-backdrop hidden" id="export-modal">
+        <div class="modal">
+          <div class="modal-check">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="23" stroke="#E8294C" stroke-width="1.5"/><path d="M14 24l8 8 12-16" stroke="#E8294C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="modal-title">Export Successful!</h2>
+          <p class="modal-body" id="modal-body">Your descriptions have been pushed successfully.</p>
+          <div class="modal-btns">
+            <button class="btn-outline" id="btn-new-batch">New Batch</button>
+            <button class="btn-primary" id="btn-modal-close">Done</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>Eram AI Description Studio</span>
+    <span class="footer-sep">·</span>
+    <span>Powered by Claude AI</span>
+    <span class="footer-sep">·</span>
+    <span>SEO &amp; AI-Search Optimised</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
